@@ -3,3 +3,9 @@
 Copying the remote repository to the UPPMAX woring directory.
 
 Writing the project plan.
+
+
+## 12/04/2021
+
+Writing bash script for running canu; submitting a short job as a test run
+then submitting a job to run for 2 days JOBID 4409350 (/domus/h1/grbui/DurianProject/analyses/canu_assembly/canu_run.sh)
