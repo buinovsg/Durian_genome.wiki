@@ -22,3 +22,10 @@ fastqc ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz
 ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1U.fastq.gz 
 ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.2P.fastq.gz 
 ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.2U.fastq.gz
+
+~~~~~~
+
+Checking length of an Illumina fastaq file to see which BWA verison to use, based on length
+gunzip SRR6058604_scaffold_06.1P.fastq.gz | awk 'NR%4 == 2 {lengths[length($0)]++} END {for (l in lengths) {print l, lengths[l]}}'
+
+use BWA mem as can use 70bp to 1Mbp read lengths
