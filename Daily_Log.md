@@ -10,10 +10,15 @@ Writing the project plan.
 Writing bash script for running canu; submitting a short job as a test run
 then submitting a job to run for 2 days JOBID 4409350 (/domus/h1/grbui/DurianProject/analyses/canu_assembly/canu_run.sh)
 
+Info on outputs: https://canu.readthedocs.io/en/latest/tutorial.html#outputs
 
 ## 27/04/2021
 
-Running fastqc on the illumina read files, command: fastqc ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz 
+Running fastqc on the illumina read files, command: 
+module load bioinfo-tools
+module load FastQC/0.11.9
+
+fastqc ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz 
 ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1U.fastq.gz 
 ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.2P.fastq.gz 
 ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.2U.fastq.gz
