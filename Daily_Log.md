@@ -33,3 +33,11 @@ use BWA mem as can use 70bp to 1Mbp read lengths
 
 
 Running bwa fro PILON using instructions found:https://denbi-nanopore-training-course.readthedocs.io/en/latest/polishing/pilon/mapping.html
+Repeating a total of  rounds of polishing, can check nr of changes each time eg. wc pilon_round3.changes
+
+
+##03/05/2021
+
+Starting RepeatMasker, cotton is named as a close relative of durian, checking if cotton is in the RepeatMasker database
+cd /sw/bioinfo/RepeatMasker/4.1.0/rackham/util
+perl queryTaxonomyDatabase.pl -species "cotton"
