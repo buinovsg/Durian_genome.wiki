@@ -36,8 +36,14 @@ Running bwa fro PILON using instructions found:https://denbi-nanopore-training-c
 Repeating a total of  rounds of polishing, can check nr of changes each time eg. wc pilon_round3.changes
 
 
-##03/05/2021
+## 03/05/2021
 
 Starting RepeatMasker, cotton is named as a close relative of durian, checking if cotton is in the RepeatMasker database
 cd /sw/bioinfo/RepeatMasker/4.1.0/rackham/util
 perl queryTaxonomyDatabase.pl -species "cotton"
+
+## 04/05/2021
+
+Starting quast, using unmased genome
+
+Version 5 wouldn't load (check old_runs with quast output) used version 4.5.2 instead, the output seems to be the same small summary table for both
