@@ -47,3 +47,11 @@ perl queryTaxonomyDatabase.pl -species "cotton"
 Starting quast, using unmased genome
 
 Version 5 wouldn't load (check old_runs with quast output) used version 4.5.2 instead, the output seems to be the same small summary table for both
+
+Downloaded the original genome assembly and extracted scaffold 6 to use for quast analysis
+
+awk -v seq="NW_019168381.1" -v RS='>' '$1 == seq {print RS $0}' GCF_002303985.1_Duzib1.0_genomic.fna > scaffold_6
+
+Making gff for only scaffold 6
+
+grep '^NW_019168381.1' GCF_002303985.1_Duzib1.0_genomic.gff > scaffold_06.gff
