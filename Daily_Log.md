@@ -55,3 +55,11 @@ awk -v seq="NW_019168381.1" -v RS='>' '$1 == seq {print RS $0}' GCF_002303985.1_
 Making gff for only scaffold 6
 
 grep '^NW_019168381.1' GCF_002303985.1_Duzib1.0_genomic.gff > scaffold_06.gff
+
+
+## 05/05/2021
+
+
+Ran quast on command line as version mix up with snowy where version 5.0.2 not available on it. So loaded bioinfo-tools, quast, then
+
+python /sw/bioinfo/quast/5.0.2/rackham/bin/quast.py -t 2 -e -r /home/grbui/DurianProject/data/Paper5_scaffold06/scaffold_6.fasta -g /home/grbui/DurianProject/data/Paper5_scaffold06/scaffold_06.gff pilon_round4.fasta
