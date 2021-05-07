@@ -63,3 +63,17 @@ grep '^NW_019168381.1' GCF_002303985.1_Duzib1.0_genomic.gff > scaffold_06.gff
 Ran quast on command line as version mix up with snowy where version 5.0.2 not available on it. So loaded bioinfo-tools, quast, then
 
 python /sw/bioinfo/quast/5.0.2/rackham/bin/quast.py -t 2 -e -r /home/grbui/DurianProject/data/Paper5_scaffold06/scaffold_6.fasta -g /home/grbui/DurianProject/data/Paper5_scaffold06/scaffold_06.gff pilon_round4.fasta
+
+
+## 07/05/2021
+
+
+Renaming pilon polished and masked fasta headers  pilon_round4.fasta.masked from >tig00000016_pilon_pilon_pilon_pilon to >tig00000016
+
+cd /home/grbui/DurianProject/analyses/03_genome_correction/repeat_masking
+
+sed '/^>/ s/_.*//' pilon_round4.fasta.masked > durian.contig.masked.fasta
+
+
+
+
