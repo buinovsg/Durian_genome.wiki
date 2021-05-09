@@ -18,10 +18,10 @@ Running fastqc on the illumina read files, command:
 module load bioinfo-tools
 module load FastQC/0.11.9
 
-fastqc ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz 
-../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1U.fastq.gz 
-../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.2P.fastq.gz 
-../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.2U.fastq.gz
+fastqc -o . ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz 
+-o . ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1U.fastq.gz 
+-o . ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.2P.fastq.gz 
+-o . ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.2U.fastq.gz
 
 
 Checking length of an Illumina fastaq file to see which BWA verison to use, based on length
@@ -56,6 +56,9 @@ Making gff for only scaffold 6
 
 grep '^NW_019168381.1' GCF_002303985.1_Duzib1.0_genomic.gff > scaffold_06.gff
 
+RESOLVED ran it in my terminal on RACKHAM
+
+python /sw/bioinfo/quast/5.0.2/rackham/bin/quast.py -t 2 -e -r /home/grbui/DurianProject/data/Paper5_scaffold06/scaffold_6.fasta  -g /home/grbui/DurianProject/data/Paper5_scaffold06/scaffold_06.gff pilon_round4.fasta
 
 ## 05/05/2021
 
@@ -75,5 +78,28 @@ cd /home/grbui/DurianProject/analyses/03_genome_correction/repeat_masking
 sed '/^>/ s/_.*//' pilon_round4.fasta.masked > durian.contig.masked.fasta
 
 
+Go back to 01_preprocessing and trim untrimmed RNAseq files /home/grbui/DurianProject/data/raw_data/transcriptome/untrimmed and check quality before and after
 
 
+## 08/05/2021
+
+Running TRIMMOMATIC on the untrimmed RNAseq data using intructions found here http://www.usadellab.org/cms/?page=trimmomatic
+
+fasqc both original and newly trimmed RNA seq reads to check for improvement
+
+
+Using the provided trimmed and the newly trimmed RNA seq file to create a BAM file for BRAKER; alignment to reference genome done using STAR
+
+
+## 09/05/2021
+
+
+Successfuly finished running BRAKER
+
+
+creating cds file in /home/grbui/DurianProject/analyses/05_genome_annotation
+
+module load bioinfo-tools
+module load cufflinks
+
+gffread -g /home/grbui/DurianProject/analyses/03_genome_correction/repeat_masking/durian.contig.masked.fasta -x durian.contig.masked.CDS.fasta braker_analysis/braker/braker.gtf
