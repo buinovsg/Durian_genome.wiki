@@ -97,9 +97,30 @@ Using the provided trimmed and the newly trimmed RNA seq file to create a BAM fi
 Successfuly finished running BRAKER
 
 
-creating cds file in /home/grbui/DurianProject/analyses/05_genome_annotation
+creating cds file in /home/grbui/DurianProject/analyses/05_genome_annotation/eggnog_mapper
 
 module load bioinfo-tools
 module load cufflinks
 
 gffread -g /home/grbui/DurianProject/analyses/03_genome_correction/repeat_masking/durian.contig.masked.fasta -x durian.contig.masked.CDS.fasta braker_analysis/braker/braker.gtf
+
+this also created a durian.contig.masked.fasta.fai file in the directory of the genome
+
+
+## 11/05/2021
+
+Trie running htseq by inputiing all RNAseq files at once but kept getting an error also
+ had to mode to project directory as I ran out of space on my local disk
+
+Wrote a scripts which made alignment files for each pair end read RNA seq file pair and then 
+counted gene expression, found here:
+/crex/proj/g2021012/nobackup/gretbuin/htseq/separate_RNAseq/
+/crex/proj/g2021012/nobackup/gretbuin/htseq/separate_htseq/
+
+## 12/05/2021
+
+Installed Deseq on local PC as would't work on UPPMAX.
+
+## 15/05/2021
+
+Used local machine to analyse counts and to visualize them.
