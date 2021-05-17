@@ -1,1 +1,0 @@
-The goal of the project is to become falimiar with the general workflow involved in a genome assembly, starting with raw sequencing reads.
