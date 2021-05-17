@@ -55,3 +55,4 @@ FastQC for SRR6058604_scaffold_06.2P_fastqc
 ● What can generate the issues you observe in your data? Can these cause any
 problems during subsequent analyses?
 
+The slightly lower quality of the first few reads can occur as during the sequencing of these reads in the first few cycles the sequencer is still trying to adapt it's parameters to the sequencing run's base calling.
