@@ -9,6 +9,13 @@ Out of the original 279 639 306 reads for the file SRR6040095_scaffold_06.1.fast
 The trimming of low quality reads can imrove the error rate in reads but also it can decrease read length an dread number which can negatively affect assembly contiguity and completeness.
 
 ● How is the quality of your data after trimming?
+Then quality of the reads towards the end of sequences was strongly improved by trimming.
+Before
+![image](https://user-images.githubusercontent.com/43320908/118518079-126b3700-b738-11eb-96f8-b0129a578eec.png)
+
+After
+![image](https://user-images.githubusercontent.com/43320908/118518223-33338c80-b738-11eb-8675-30ab018471f5.png)
+
 
 ● What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
