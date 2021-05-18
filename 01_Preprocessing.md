@@ -1,6 +1,6 @@
 In this step, provided untrimmed RNAseq reads (SRR6040095_scaffold_06.1.fastq.gz, SRR6040095_scaffold_06.2.fastq.gz) are trimmed using Trimmomatic (script 01_Preprocessing_trimmomatic_run.sh) and the quality of the reads prior and after to trimming is checked using FastQC using command line (command_line.txt). The DNA reads used for the assembly were not trimmed as CANU assembler performs this task automatically.
 
-Trimmomatic questions:
+**Trimmomatic questions:**
 
 ● How many reads have been discarded after trimming?
 
@@ -31,7 +31,7 @@ TRAILING: if a base at the end of a read is below a threshold it is removed and 
 
 SLIDINGWINDOW: is the option which will remove the part of the sequence which falls after the beginning of the first sliding window within which the nucleotides do not reach a certain average quality
 
-FastQC questions:
+**FastQC questions:**
 
 What is the structure of a FASTQ file?
 
