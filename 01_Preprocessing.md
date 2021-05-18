@@ -1,4 +1,4 @@
-In this step, provided untrimmed RNAseq reads are trimmed using Trimmomatic and the quality of the reads prior and after to trimming is checked. The DNA reads used for the assembly were not trimmed as CANU assembler performs this task automatically.
+In this step, provided untrimmed RNAseq reads (SRR6040095_scaffold_06.1.fastq.gz, SRR6040095_scaffold_06.2.fastq.gz) are trimmed using Trimmomatic (script 01_Preprocessing_trimmomatic_run.sh) and the quality of the reads prior and after to trimming is checked using FastQC using command line (command_line.txt). The DNA reads used for the assembly were not trimmed as CANU assembler performs this task automatically.
 
 Trimmomatic questions:
 
