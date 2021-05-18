@@ -5,7 +5,7 @@ The genome assembly was produced using Canu assembler which is specialized in th
 ● What information can you get from the plots and reports given by the assembler (if
 you get any)?
 
-Canu assembler output a GFA graph containing the contig graph. It also outputs a file called durian.report. The file contains histograms of original lengths and of kmers in raw and corrected reads, proportion of reads with overlaps, expected number of reads to be corrected, information about reads which are too short to correct, information about the trimming process. It also includes tables with summary of read number and sizes in assembled contigs, sequences found as bubbles and unassembled after both unitig construction and concensus generation.
+Canu assembler output a GFA graph containing the contig graph. It also outputs a file called durian.report. The file contains histograms of read lengths and of kmers in raw and corrected reads, proportion of reads with overlaps, expected number of reads to be corrected, information about reads which are too short to correct, information about the trimming process. It also includes tables with summary of read number and sizes in assembled contigs, sequences found as bubbles and unassembled after both unitig construction and concensus generation.
 
 ● What intermediate steps generate informative output about the assembly?
 
