@@ -1,17 +1,19 @@
-Assembler questions:
+The genome assembly was produced using Canu assembler which is specialized in the long read de novo assemblies. The provided PacBio read file (SRR6037732_scaffold_06.fq.gz) was used as input (Canu was first run with sonft linked data but it gave an error about file permissions, then the original data was linked as input and Canu ran without a problem). The script for running the assembly can be found in the Code section as 02_Genome_Assembly_canu_run.sh.
+
+**Assembler questions:**
 
 ● What information can you get from the plots and reports given by the assembler (if
 you get any)?
 
-Canu assembler output a GFA graph containing the contig graph. It also outputs a file called durian.report. The file contains histograms of original lengths and of kmers in raw and corrected reads, proportion of reads with overlaps, expected number of reads to be corrected, information about reads which are too short to correct, information about the trimming process. It also includes tables with summary of reads number and sizes of assembled contigs, sequences found as bubbles and unassembled after both unitig construction and concensus generation.
+Canu assembler output a GFA graph containing the contig graph. It also outputs a file called durian.report. The file contains histograms of original lengths and of kmers in raw and corrected reads, proportion of reads with overlaps, expected number of reads to be corrected, information about reads which are too short to correct, information about the trimming process. It also includes tables with summary of read number and sizes in assembled contigs, sequences found as bubbles and unassembled after both unitig construction and concensus generation.
 
 ● What intermediate steps generate informative output about the assembly?
 
-Steps such as overlap between reads, read trimming and correction and information about the assembly of the untitigs and about the final assembly.
+Steps such as overlap between reads, read correction and trimming can be informative as to how much work Cany had to do to the raw data befor ethe actual assembly.
 
 ● How many contigs do you expect? How many do you obtain?
 
-Ideally we should ideally have a single contig due to the nature of the raw data provided (we know that the data was assembled into a single contig in the paper). Our assembly contains 942 contigs (prior to polishing with short reads).
+Ideally we should a single contig due to the nature of the raw data provided (we know that the data was assembled into a single contig in the paper). Our assembly contains 942 contigs.
 
 ● What is the difference between a ‘contig’ and a ‘unitig’?
 
@@ -19,7 +21,7 @@ Unitigs consist of reads which all have been found to overlap one another withou
 
 ● What is the difference between a ‘contig’ and a ‘scaffold’?
 
-Scaffolds are made by arranging contigs based on the overlap withween the contigs and mate pair reads. Scaffold contain gaps (due to unsequenced parts of the mate-pair reads, the length of which is known), contigs do not contain gaps.
+Scaffolds are made by arranging contigs based on the overlap withween the contigs and mate pair reads. Scaffolds contain gaps (due to unsequenced parts of the mate-pair reads, the length of which is known), contigs do not contain gaps.
 
 ● What are the k-mers? What k-mer(s) should you use? What are the problems and
 benefits of choosing a small kmer? And a big k-mer?
