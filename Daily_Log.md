@@ -7,8 +7,7 @@ Writing the project plan.
 
 ## 12/04/2021
 
-Writing bash script for running canu; submitting a short job as a test run
-then submitting a job to run for 2 days JOBID 4409350 (/domus/h1/grbui/DurianProject/analyses/canu_assembly/canu_run.sh)
+Writing bash script for running canu; submitting a short job as a test run then submitting a job to run for 2 days JOBID 4409350 (/domus/h1/grbui/DurianProject/analyses/canu_assembly/canu_run.sh)
 
 Info on outputs: https://canu.readthedocs.io/en/latest/tutorial.html#outputs
 
@@ -25,6 +24,7 @@ fastqc -o . ../../../data/raw_data/illumina_data/SRR6058604_scaffold_06.1P.fastq
 
 
 Checking length of an Illumina fastaq file to see which BWA verison to use, based on length
+
 gunzip SRR6058604_scaffold_06.1P.fastq.gz | awk 'NR%4 == 2 {lengths[length($0)]++} END {for (l in lengths) {print l, lengths[l]}}'
 
 use BWA mem as can use 70bp to 1Mbp read lengths
@@ -33,13 +33,16 @@ use BWA mem as can use 70bp to 1Mbp read lengths
 
 
 Running bwa fro PILON using instructions found:https://denbi-nanopore-training-course.readthedocs.io/en/latest/polishing/pilon/mapping.html
+
 Repeating a total of  rounds of polishing, can check nr of changes each time eg. wc pilon_round3.changes
 
 
 ## 03/05/2021
 
 Starting RepeatMasker, cotton is named as a close relative of durian, checking if cotton is in the RepeatMasker database
+
 cd /sw/bioinfo/RepeatMasker/4.1.0/rackham/util
+
 perl queryTaxonomyDatabase.pl -species "cotton"
 
 ## 04/05/2021
@@ -100,21 +103,24 @@ Successfuly finished running BRAKER
 creating cds file in /home/grbui/DurianProject/analyses/05_genome_annotation/eggnog_mapper
 
 module load bioinfo-tools
+
 module load cufflinks
 
-gffread -g /home/grbui/DurianProject/analyses/03_genome_correction/repeat_masking/durian.contig.masked.fasta -x durian.contig.masked.CDS.fasta braker_analysis/braker/braker.gtf
+gffread -g /home/grbui/DurianProject/analyses/03_genome_correction/repeat_masking/durian.contig.masked.fasta -x durian.contig.masked.CDS.fasta 
+
+braker_analysis/braker/braker.gtf
 
 this also created a durian.contig.masked.fasta.fai file in the directory of the genome
 
 
 ## 11/05/2021
 
-Trie running htseq by inputiing all RNAseq files at once but kept getting an error also
- had to mode to project directory as I ran out of space on my local disk
+Trie running htseq by inputiing all RNAseq files at once but kept getting an error also had to mode to project directory as I ran out of space on my local disk
 
-Wrote a scripts which made alignment files for each pair end read RNA seq file pair and then 
-counted gene expression, found here:
+Wrote a scripts which made alignment files for each pair end read RNA seq file pair and then counted gene expression, found here:
+
 /crex/proj/g2021012/nobackup/gretbuin/htseq/separate_RNAseq/
+
 /crex/proj/g2021012/nobackup/gretbuin/htseq/separate_htseq/
 
 ## 12/05/2021
@@ -124,3 +130,13 @@ Installed Deseq on local PC as would't work on UPPMAX.
 ## 15/05/2021
 
 Used local machine to analyse counts and to visualize them.
+
+## 18/05/2021
+
+Ran BUSCO on the draft assembly.
+
+## 19/05/2021
+
+Ran BUSCO on the published scaffold assembly to compare to draft
+
+
