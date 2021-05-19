@@ -1,4 +1,4 @@
-The genome assembly was produced using Canu assembler which is specialized in the long read de novo assemblies. The provided PacBio read file (SRR6037732_scaffold_06.fq.gz) was used as input (Canu was first run with soft linked data but it gave an error about file permissions, then the original data was linked as input and Canu ran without a problem). The script for running the assembly can be found in the Code section as 02_Genome_Assembly_canu_run.sh.
+The genome assembly was produced using Canu assembler which is specialized in the long read de novo assemblies. The provided PacBio read file (SRR6037732_scaffold_06.fq.gz) was used as input (Canu was first run with soft linked data but it gave an error about file permissions, then the original data was linked as input and Canu ran without a problem). The script for running the assembly can be found in the Code section as **02_Genome_Assembly_canu_run.sh**.
 
 **Assembler questions:**
 
