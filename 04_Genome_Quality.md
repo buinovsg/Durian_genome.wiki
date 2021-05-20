@@ -1,4 +1,4 @@
-The assembly quality (quality assessment was performed on the assembly prior to repeat masking) was done using the tool QUAST. The original assembly of scaffold 6 was used as a refernce for the evaluation of the draft assembly
+The assembly quality (quality assessment was performed on the assembly prior to repeat masking) was done using the tool QUAST. The original assembly of scaffold 6 was used as a refernce for the evaluation of the draft assembly and the script for the analysis can be viewed **04_Genome_Quality_quast_run.sh**.
 
 **Assembly evaluaion questions**
 
@@ -12,10 +12,4 @@ There are some differences observed between assemblies. Out of 942 contigs in th
 
 ● Why do you think your assembly is better/worse than the public one?
 
-Our assembly is probably worse. Firstly it is not assembled into a single scaffold as was the public one. The public assembly was initially assembled with both Canu and the FALCON pipeline, the latter providing better contiguity and N50. The public genome was also screened for contamination (maybe the reads provided to us were retrieved were the screened ones so this so then it wouldn't be a factor).
-
-● When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
-
-   ● Is this expected?
-
-   ● Does that mean your assembly is bad? Why?
+Our assembly is probably worse. Firstly it is not assembled into a single scaffold as was the public one. The public assembly was initially assembled with both Canu and the FALCON pipeline, the latter providing better contiguity and N50 whereas we used Canu. The public genome was also screened for contamination (maybe the reads provided to us were retrieved were the screened ones so this so then it wouldn't be a factor).
