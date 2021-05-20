@@ -1,14 +1,21 @@
-The assembly quality (quality assessment was performed on the assembly prior to repeat masking) was done using the tool QUAST
+The assembly quality (quality assessment was performed on the assembly prior to repeat masking) was done using the tool QUAST. The original assembly of scaffold 6 was used as a refernce for the evaluation of the draft assembly
 
 **Assembly evaluaion questions**
 
-● What do measures like N50, N90, etc. mean? How can they help you evaluate the
-quality of your assembly? Which measure is the best to summarize the quality of
-the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
-● How does your assembly compare with the reference assembly? What can have
-caused the differences?
+● What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+
+For a set of contigs ordered in size, N50 measures the length of the contig which falls at the half-way point of the lenths of all the contigs. N90 is the contig which falls at the 90% of the full length of the contigs, counting from the largest contig. L50 measures the number of the largest cintics which would be required to acieve half the length of the actual genome (rather than the assembly). When one is assessing an assembly, they look at completeness, correctness and contiguity. The research question may be what determines what's more important. For example if the genome is being sequenced in order to infer something about the gene content, completeness of the sequences genes might be most important.
+
+● How does your assembly compare with the reference assembly? What can have caused the differences?
+
+There are some differences observed between assemblies. Out of 942 contigs in the draft genome, 206 contains misassemblies (which look at relocations, translocations and inversions). There are 954 local misassemblies (smaller, more localised version of misassemblies), 149 unaligned contigs (they contained one misassembly and more than half of it could not be mapped to the reference, 771 mismatches per 100 kpb as well as some other differences. Although 97.9% of the draft genome was aligned to the reference. The differences may be largely due to the fact that we were only using a subset of the data used to generate the original assembly. Canu assembler may assembple reads differently when provided reads from the whole genome and when provided only a subset of reads.
+
 ● Why do you think your assembly is better/worse than the public one?
-● When running metaQuast for a metagenome, it may happen that very few contigs
-map back to the reference genomes.
+
+Our assembly is probably worse. Firstly it is not assembled into a single scaffold as was the public one. The public assembly was initially assembled with both Canu and the FALCON pipeline, the latter providing better contiguity and N50. The public genome was also screened for contamination (maybe the reads provided to us were retrieved were the screened ones so this so then it wouldn't be a factor).
+
+● When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
+
    ● Is this expected?
+
    ● Does that mean your assembly is bad? Why?
