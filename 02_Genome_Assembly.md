@@ -1,5 +1,7 @@
 The genome assembly was produced using Canu assembler which is specialized in the long read de novo assemblies. The provided PacBio read file (SRR6037732_scaffold_06.fq.gz) was used as input (Canu was first run with soft linked data but it gave an error about file permissions, then the original data was linked as input and Canu ran without a problem). The script for running the assembly can be found in the Code section as **02_Genome_Assembly_canu_run.sh**.
 
+The assembly process using Canu returned an assembly report detailing chnages made to raw data uring processing and assembly parameters, reads both  after correction and after trimming, reds and contigs not assembled into the final assembly and fasta files of final assembled contigs and unitigs.
+
 **Assembler questions:**
 
 ● What information can you get from the plots and reports given by the assembler (if you get any)?
@@ -12,11 +14,21 @@ Steps such as overlap between reads, read correction and trimming can be informa
 
 ● How many contigs do you expect? How many do you obtain?
 
-Ideally we should obtin a single contig due to the nature of the raw data provided (we know that the data was assembled into a single contig in the paper). Our assembly contains 942 contigs.
+We would expect to optain 65 contigs as this is the number of sequences connected by gaps in scaffold 6 produced by the authors (as we haven't introduced paired data to introduce gapping)
+
+I've extracted scaffold 6 from the original full genome assembly
+
+awk -v seq="NW_019168381.1" -v RS='>' '$1 == seq {print RS $0}' GCF_002303985.1_Duzib1.0_genomic.fna > scaffold_6.fasta
+
+then counted number of sequences separated by N's (adapted from http://seqanswers.com/forums/showthread.php?t=8693)
+
+sed -e 's/>.*/n/' scaffold_6.fasta | tr -d '\n' | tr -s 'N' | tr -d 'ACGTacgt' | wc -c
+
+In my assembly I assembled 942 contigs (number of sequences in assembly fasta file).
 
 ● What is the difference between a ‘contig’ and a ‘unitig’?
 
-Unitigs consist of reads which all have been found to overlap one another without conflict with other reads. Contigs are made using overlapping unitigs.
+Unitigs consist of reads which all have been found to overlap one another without conflict with other reads, they are very high confidence contigs. Contigs are made using overlapping unitigs.
 
 ● What is the difference between a ‘contig’ and a ‘scaffold’?
 
@@ -28,11 +40,11 @@ K-mers are subsequences from a sequence, they are extracted via a sliding window
 
 ● Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
 
-Different sequencing methods can make different error in calling the bases being sequenced. Canu uses overlapping sequences to find error patterns and applies this information to individual reads. 
+Different sequencing methods can make different errors in calling the bases being sequenced. Canu uses overlapping sequences to find error patterns and applies this information to individual reads. 
 
 ● How different do different assemblers perform for the same data?
 
-I have only tried the Canu assembler as its designed for de novo long-read assemblies. Other assemblers which have not been specifically designed for long reads I would expect to produce assemblies with lower contiguity/correctness as well as not being as effective.
+I have only tried the Canu assembler as its designed for de novo long-read assemblies. Other assemblers which have not been specifically designed for long reads I would expect to produce assemblies with lower contiguity/correctness as well as not being as computationally efficient for trying to solve assembly graphs.
 
 ● Can you see any other letter appart from AGTC in your assembly? If so, what are those?
 
