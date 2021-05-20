@@ -1,4 +1,8 @@
-The assembly quality (quality assessment was performed on the assembly prior to repeat masking) was done using the tool QUAST. The original assembly of scaffold 6 was used as a refernce for the evaluation of the draft assembly and the script for the analysis can be viewed **04_Genome_Quality_quast_run.sh**.
+The assembly quality (quality assessment was performed on the assembly prior to repeat masking) was done using the tool QUAST. The original assembly of scaffold 6 was used as a refernce for the evaluation of the draft assembly and the script for the analysis can be viewed **04_Genome_Quality_quast_run.sh**. The summary of the evaluation was written in the report.txt file, furthermore plots showing the rate of change of convergence of of the draft and reference genomes per draft contig for measures such as length etc as well as a histogram of the GC content distributions in the draft contigs (see below) were produced.
+
+![image](https://user-images.githubusercontent.com/43320908/119017079-e996ac00-b99a-11eb-9ce9-205ec3ce3547.png)
+
+![image](https://user-images.githubusercontent.com/43320908/119017199-08953e00-b99b-11eb-939a-6d803334b556.png)
 
 **Assembly evaluaion questions**
 
