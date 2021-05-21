@@ -6,7 +6,7 @@ Functional annotation was achieved using the online tool eggNOG-mapper which com
 
 ● What types of features are detected by the software? Which ones are more reliable a priori?
 
-BRAKER annotates functional regions such as coding regions, exons, introns as well as in some cases start and stop codons. Coding regions can probably be most reliably predicted as they contain many markers (such as indicative selection markers and upstream binding regions) of a coding region over a length of DNA as well as being bounded by start and stop codons. To reliably resolve this into exons and introns can be trickier, one can look at amino acid distributions and selection patterns.
+BRAKER annotates functional regions such as coding regions, exons, introns as well as in some cases start and stop codons. Coding regions can probably be most reliably predicted as they contain many markers of a coding region over a length of DNA (such as indicative selection patterns and upstream binding regions) as well as being bounded by start and stop codons. On the other hand preidctio of exons is aided greatly by having direct evidence int he form of RNAseq data.
 
 ● How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
 
@@ -17,13 +17,16 @@ intron:       22274   NA
 start codon:  5801    NA
 stop codon:   5846    NA
 
-Example of cammand used 'awk 'BEGIN{FS="\t"}{print $3}' braker.gtf | grep 'CDS' | wc'. More coding regions and exons have been predicted in the draft assembly when compared to the original paper. 
+Example of cammand used 'awk 'BEGIN{FS="\t"}{print $3}' braker.gtf | grep 'CDS' | wc'. More coding regions and exons have been predicted in the draft assembly when compared to the original paper. The paper used a different method of gene annotation, they used Maker with the conbination of the RNAseq data. Maker takes into account aligned RNA data as well as ab initio prediction to then make consensus annotation. BRAKER on the other in addition also used gene prediction based on trained data sets, which may have made out prediction more accurate and be the reason why we attained a greater number of gene predictions.
 
 ● Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
+Prokaryotic genomes are easier to annotate as they lack introns. You need a more sophisticated algorithm (such as looking at GC content, the fact that exons tend to be longer or shorter than exons in different taxa etc) to be able to distinguish between introns and exons in a eukaryotic genome, this is especially true if ine doesn't have RNAseq data. Prediction based on trained sets or ab initio prediction may be used to distinguish between them.
+
 ● How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+
+
 
 ● How can you evaluate the quality of the obtained functional annotation?
 
-● How comparable are the results obtained from two different structural annotation
-softwares?
+● How comparable are the results obtained from two different structural annotation softwares?
