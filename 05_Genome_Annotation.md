@@ -21,12 +21,16 @@ Example of cammand used 'awk 'BEGIN{FS="\t"}{print $3}' braker.gtf | grep 'CDS' 
 
 ● Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
-Prokaryotic genomes are easier to annotate as they lack introns. You need a more sophisticated algorithm (such as looking at GC content, the fact that exons tend to be longer or shorter than exons in different taxa etc) to be able to distinguish between introns and exons in a eukaryotic genome, this is especially true if ine doesn't have RNAseq data. Prediction based on trained sets or ab initio prediction may be used to distinguish between them.
+The structural annotation of eukaryotic genomes is more tricky than prokaryotic ones to begin with. Prokaryotic genomes are much smaller,simpler and easier to annotate as they lack introns. You need a more sophisticated algorithm (such as looking at GC content, the fact that exons tend to be longer or shorter than exons in different taxa etc) to be able to distinguish between introns and exons in a eukaryotic genome, this is especially true if ine doesn't have RNAseq data. Prediction based on trained sets or ab initio prediction may be used to distinguish between them. Eukaryotic genomes may also have multiple copies of the same gene, as well as pseudgenes and long streches of non coding DNA which makes functional annotation more difficult.
 
 ● How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
 
-
+Could not find any protein function annotations indicated as 'hypothetical'.
 
 ● How can you evaluate the quality of the obtained functional annotation?
 
+
+
 ● How comparable are the results obtained from two different structural annotation softwares?
+
+There are different softwares which use different approaches ad different combinations of approaches to gene annotation. In general you would expect annotation by different software to overlap for the majority of annotation. Small inconsistencies may have to be checked by hand to see what may have cause it and which annotation is more correct.
