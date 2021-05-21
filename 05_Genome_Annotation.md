@@ -1,1 +1,1 @@
-The genome
+For improved genome annontation, provided RNAseq data was used. The RNAseq data for the Musang King cultivar was first aligned to the draft assembly using STAR. The fisrt step is to make an index of the draft assembly to accomodate the read mapping (**06_Genome_Annotation_star_indices_run.sh**). Then the reads are aligned to the genome using the draft indeces (**06_Genome_Annotation_star_run.sh**)
