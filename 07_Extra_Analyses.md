@@ -4,7 +4,7 @@ The genome completeness was assessed using BUSCO. BUSCO compares the genes assem
 
 As we are not working with the full genome assembly, it would not be informative to use BUSCO only on the draft assembly as we would would expect most the the orthologs BUSCO is looking for to be absent anyway. A way to complement the analysis is to also use BUSCO to assess the gene assembly completeness of the original scaffold assembly to compare to our assembly. BUSCO was run on the two assemblies with the embryophyta clade database specified as a taxonomic reference of the assemblies (**07_Extra_Analyses_busco_draft_run.sh**, **07_Extra_Analyses_busco_original_run.sh**).
 
-BUSCO output included a able summary of the ortholog search:
+BUSCO output included a table summary of the ortholog search. The table lists the numbers of complete (single and duplicated (mora than one copy)), fragmented and missing expected orthologs :
 
 ![image](https://user-images.githubusercontent.com/43320908/119228103-b88cb780-bb11-11eb-9182-0da39008ff37.png)
 
@@ -14,3 +14,4 @@ BUSCO summary table for the draft assembly fo scaffold 6
 
 BUSCO summary table for the original assembly fo scaffold 6
 
+Overall, BUSCO has predicted 7 more genes in the draft assembly than in the original, however all complete BUSCOs identified in the original were single copy whereas fewer single copy BUSCOs were identified in the draft and 18 genes were classed as duplications. Both assempblies contained same amount of fragmented genes (this is likely due to some coverage or error bias in the original data, as both assemblies have been constructed using the same raw reads). The fact that more genes could be indentified as BUSCOs in the draft assembly may be an indicator of higher completeness, however it is also expected not to have a high number of duplicates as BUSCOs are evolving under single copy control, thus these may likely be erroneous assemblies. This may be caused by the different steps taken in the assembly process between the two assemblies
