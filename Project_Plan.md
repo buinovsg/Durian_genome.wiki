@@ -48,5 +48,3 @@ The aim of this project is to become familiar with genome assemmbly procedure by
 ●  Extra analyses
 
 **BUSCO** - to check how many of expected orthologs can be has been captured in the assembly
-
-**TRINITY** - de novo transcriptome assembly
