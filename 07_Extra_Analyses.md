@@ -8,7 +8,9 @@ BUSCO output included a able summary of the ortholog search:
 
 ![image](https://user-images.githubusercontent.com/43320908/119228103-b88cb780-bb11-11eb-9182-0da39008ff37.png)
 
-BUSCO summary table for the draft assembly
+BUSCO summary table for the draft assembly fo scaffold 6
 
 ![image](https://user-images.githubusercontent.com/43320908/119228143-e70a9280-bb11-11eb-8db6-51795ecab2a3.png)
+
+BUSCO summary table for the original assembly fo scaffold 6
 
