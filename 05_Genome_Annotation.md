@@ -25,12 +25,12 @@ The structural annotation of eukaryotic genomes is more tricky than prokaryotic 
 
 ● How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
 
-Could not find any protein function annotations indicated as 'hypothetical'.
+It is understood that by 'hypothetical' gene the question is asking about the number of genes with unknown function or which may be non coding. The number of genes for which no function description was provided in the eggNOG-mapper CSV output was 336 out of 4446 entries. These genes may not have been experimentally investigated for function or the eggNOG database may not have orthologous groups for these genes, especially with these genes coming from a plant genome, it was hard to find information about the coverage of plant genes by the eggNOG orthologous groups database. These genes could alternatively be be compared to other databases, such as UniProtKB/TrEMBL database or NCBI.
 
 ● How can you evaluate the quality of the obtained functional annotation?
 
-
+One to evaluate the quality if an annotation it to look at the bit evlaur
 
 ● How comparable are the results obtained from two different structural annotation softwares?
 
-There are different softwares which use different approaches ad different combinations of approaches to gene annotation. In general you would expect annotation by different software to overlap for the majority of annotation. Small inconsistencies may have to be checked by hand to see what may have cause it and which annotation is more correct.
+There are different softwares which use different approaches and different combinations of approaches to gene annotation. In general you would expect annotation by different software to overlap for the majority of annotation. Small inconsistencies may have to be checked by hand to see what may have caused them and which annotation is more correct.
