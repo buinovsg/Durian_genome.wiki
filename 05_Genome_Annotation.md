@@ -6,9 +6,11 @@ Functional annotation was achieved using the online tool eggNOG-mapper which com
 
 ● What types of features are detected by the software? Which ones are more reliable a priori?
 
-BRAKER annotates functional regions such as coding regions, exons, introns as well as in some cases start and stop codons. Coding regions can probably be most reliably predicted as they contain many markers of a coding region over a length of DNA (such as indicative selection patterns and upstream binding regions) as well as being bounded by start and stop codons. On the other hand preidctio of exons is aided greatly by having direct evidence int he form of RNAseq data.
+BRAKER annotates functional regions such as coding regions, exons, introns as well as in some cases start and stop codons. Coding regions can probably be most reliably predicted with both ab initio and training set models as they contain many markers of a coding region over a length of DNA (such as indicative selection patterns and upstream promoter regions). On the other hand prediction of exons is aided greatly by having direct evidence in the form of RNAseq data (although in general exons are small in eukaryotes and this makes it harder to correctly predict them).
 
 ● How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
+
+![image](https://user-images.githubusercontent.com/43320908/119224950-37c5bf80-bb01-11eb-85ec-cb2259d9b24a.png)
 
               draft   original
 CDS:          29432   21064
