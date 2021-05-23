@@ -33,7 +33,11 @@ To account for multiple testing, an inbuilt function was used to apply Benjamini
 
 - If your expression results differ from those in the published article, why could it be?
 
+The log fold change plot indicates that genes in arils of Monthong cultivar are expressed relatively less than in Musang King. This agrees with the research in the article, where the authors found upregulation of sulfur-, ripening-, and flavor-related pathways in Musang King which also agrees with the stronger taste and smell found in this cultivar.
+
 - How do the different samples and replicates cluster together?
+
+The samples cluster close together along PC1, which captures 77% of the variance, with an exception of a Monthong replicate which seems te be an outliar in the pattern. This may be the Monthong replicate 
 
 - What effect and implications has the p-value selection in the expression results?
 
