@@ -23,7 +23,7 @@ Bioconductor DESeq2 R package was then used to perform the differential expressi
 
 The count data was then transformed using variance stabilizing transformation prior to a PCA plotting
 
-![image](https://user-images.githubusercontent.com/43320908/119267190-c879c980-bbed-11eb-8ef8-40c0938bfd4d.png)
+![image](https://user-images.githubusercontent.com/43320908/119271411-aa1dc900-bc01-11eb-8588-da3868260ccd.png)
 
 To account for multiple testing, an inbuilt function was used to apply Benjamini-Hochberg method with an FDR set to 0.05. It was found that out of 2495 considered genes 8 genes were significantly upregulated, 16 significantly downregulated, 35 outliers were found and 1209 genes had low counts.
 
@@ -37,12 +37,16 @@ The log fold change plot indicates that genes in arils of Monthong cultivar are 
 
 - How do the different samples and replicates cluster together?
 
-The samples cluster close together along PC1, which captures 77% of the variance, with an exception of a Monthong replicate which seems te be an outliar in the pattern. This may be the Monthong replicate 
+The samples cluster close together along PC1, which captures 77% of the variance, with an exception of a Monthong replicate which seems te be an outliar in the pattern. This may be the Monthong replicate with the lowest expression levels (0.28 of genes having counts higher than 0), but due to the nature of specific data structures used in the DESeq package it was hard to check which replicate is the outliar. The samples distribute without an overlap acorss PC2, however they do not cluster and are rather spread out along it.
 
 - What effect and implications has the p-value selection in the expression results?
+
+The p-value must be corrected for multiple testing to make sure that the number of observed false positive significant expression differences would have to be 5%. As we are essentially testing thousands of hypotheses at once, it is likely to get a large amount of false positives and this has to be corrected.
 
 - What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
 
 - Do you need a normalization step? What would you normalize against? Does DESeq do it?
 
 - What would you do to increase the statistical power of your expression analysis?
+
+More biological replicates is the main way one could increase statistical power, technical replicates would not work.
