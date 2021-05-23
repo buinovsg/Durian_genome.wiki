@@ -45,7 +45,11 @@ The p-value must be corrected for multiple testing to make sure that the number 
 
 - What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
 
+q-value is used in multiple hypothesis testing to account for the positive false discovery rate. The more things you are testing the more likely it is for you to get a false positive result, which has to be corrected especially in the case of differential expression analyses in which we are essentially testing thousands of hypotheses at once. q-value should be used in the context of this analysis.
+
 - Do you need a normalization step? What would you normalize against? Does DESeq do it?
+
+DESeq results function automatically normalizes mean of normalized counts as a filter statistic which optimizes the number of adjusted p values lower than a significance level alpha. This is needed to make the samples more comparable between replicates and across groups.
 
 - What would you do to increase the statistical power of your expression analysis?
 
