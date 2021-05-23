@@ -8,7 +8,14 @@ Distribution of counts per gene between the 6 replicates is very variable, some 
 
 ![image](https://user-images.githubusercontent.com/43320908/119269304-44c4da80-bbf7-11eb-9127-b5499649a357.png)
 
-It appears that a lot of the genes are either expressed in very low counts or in high counts, but not in the intermediate range. This may be because genes a usually on or off. The high counts may indicating a gene which is being actively translated. The very lowly expressing genes (with expression of less than 10counts for example) may be noise in the data. Genes with an average count of 10 have been filtered from the data but this would not remove genes where only some of the samples have very low read count. Most genes are expressed (count more than 0) in all replicates except for a Monthong replicate which only expresses 708 out of 2495 genes
+It appears that a lot of the genes are either expressed in very low counts or in high counts, but not in the intermediate range. This may be because genes a usually on or off. The high counts may indicating a gene which is being actively translated. The very lowly expressing genes (with expression of less than 10counts for example) may be noise in the data. Genes with an average count of 10 have been filtered from the data but this would not remove genes where only some of the samples have very low read count. 
+Below is a table showing the fraction of the genes for which the different replicates had counts higher than 0:
+
+![image](https://user-images.githubusercontent.com/43320908/119270552-83f62a00-bbfd-11eb-8e19-188619af5cbb.png)
+
+Most genes are expressed (count more than 0) in all replicates except for a Monthong replicate which only expresses 708 out of 2495 genes. It seems that in general Monthong had less expression across the genes than Musang king. It is hard to tell from this analysis what counts indicate an expressed gene and there is not a simple answer. The reads should at least be normalized by the lengths of the genes (as longer genes will of course produce more reads) and could also be normalised to the total number of reads from the sample (TPM) to be able to compare relative expression levels.
+
+
 
 Bioconductor DESeq2 R package was then used to perform the differential expression analysis using the generated expression count tables (**06_Differential_Expression_deseq_run.R**). The data was imported and genes with total expression lower than 10 counts was removed with Musang King cultivar set as a reference for the analysis. A log fold change plot was made to illustrate the relative expression differences between the cultivars
 
