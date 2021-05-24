@@ -37,6 +37,8 @@ The log fold change plot indicates that genes in arils of Monthong cultivar are 
 
 - How do the different samples and replicates cluster together?
 
+![image](https://user-images.githubusercontent.com/43320908/119338264-121af080-bc90-11eb-9da5-22257af33f4d.png)
+
 The samples cluster close together along PC1, which captures 77% of the variance, with an exception of a Monthong replicate which seems te be an outliar in the pattern. This may be the Monthong replicate with the lowest expression levels (0.28 of genes having counts higher than 0), but due to the nature of specific data structures used in the DESeq package it was hard to check which replicate is the outliar. The samples distribute without an overlap acorss PC2, however they do not cluster and are rather spread out along it.
 
 - What effect and implications has the p-value selection in the expression results?
