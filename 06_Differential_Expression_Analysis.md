@@ -22,7 +22,7 @@ Bioconductor DESeq2 R package was then used to perform the differential expressi
 
 The count data was then transformed using variance stabilizing transformation prior to a PCA plotting
 
-![image](https://user-images.githubusercontent.com/43320908/119271411-aa1dc900-bc01-11eb-8588-da3868260ccd.png)
+![image](https://user-images.githubusercontent.com/43320908/119338264-121af080-bc90-11eb-9da5-22257af33f4d.png)
 
 To account for multiple testing, an inbuilt function was used to apply Benjamini-Hochberg method with an FDR set to 0.05. It was found that out of 2495 considered genes 8 genes were significantly upregulated, 16 significantly downregulated, 35 outliers were found and 1209 genes had low counts.
 
@@ -35,8 +35,6 @@ To account for multiple testing, an inbuilt function was used to apply Benjamini
 The log fold change plot indicates that genes in arils of Monthong cultivar are expressed relatively less than in Musang King. This agrees with the research in the article, where the authors found upregulation of sulfur-, ripening-, and flavor-related pathways in Musang King which also agrees with the stronger taste and smell found in this cultivar.
 
 - How do the different samples and replicates cluster together?
-
-![image](https://user-images.githubusercontent.com/43320908/119338264-121af080-bc90-11eb-9da5-22257af33f4d.png)
 
 The samples cluster close together along PC1, which captures 77% of the variance, with an exception of a Monthong replicate which seems te be an outliar in the pattern. This may be the Monthong replicate with the lowest expression levels (only 0.28 of genes having counts higher than 0), but due to the nature of specific data structures used in the DESeq package it was hard to check which replicate is the outliar. The samples distribute without an overlap acorss PC2, however they do not cluster and are rather spread out along it.
 
