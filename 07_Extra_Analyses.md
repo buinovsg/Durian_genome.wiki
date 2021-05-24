@@ -31,7 +31,9 @@ However, for the comparison of the assemblies the misassemblies may be the most 
 misassemblies is the number of positions in the contigs (breakpoints) that satisfy one of the following criteria:
 
 -the left flanking sequence aligns over 1 kbp away from the right flanking sequence on the reference (relocation);
+
 -flanking sequences overlap on more than 1 kbp (transversion);
+
 -flanking sequences align to different strands or different chromosomes (translocation);
 
 The number of misassemblies in the assembly with higher overlap error was slightly higher, although the number of contigs in which the misassbemlies occured was the same for both assemblies, indicating that that the locations are more related to the structure of the raw data than to the change in allowed error in overlaps. One of the bigger differences is the higher number of local misassemblies (relocations by <1 kpb) in the assembly with higher allowed overlap error rate. This could be a direct result of the higher allowed error in the positioning of reads in a contig based on overlap similarity.
