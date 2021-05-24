@@ -1,4 +1,4 @@
-In this step, provided untrimmed RNAseq reads (SRR6040095_scaffold_06.1.fastq.gz, SRR6040095_scaffold_06.2.fastq.gz) are trimmed using Trimmomatic (script **01_Preprocessing_trimmomatic_run.sh**) and the quality of the reads prior and after to trimming is checked using FastQC using command line (command_line.txt). The DNA reads used for the assembly were not trimmed as CANU assembler performs this task automatically.
+In this step, provided untrimmed RNAseq reads (SRR6040095_scaffold_06.1.fastq.gz, SRR6040095_scaffold_06.2.fastq.gz) are trimmed using Trimmomatic (script **01_Preprocessing_trimmomatic_run.sh**) and the quality of the reads prior and after to trimming is checked using FastQC using command line (command example in **command_line.txt**). The DNA reads used for the assembly were not trimmed as the Canu assembler performs this task automatically.
 
 **Trimmomatic questions:**
 
@@ -8,11 +8,11 @@ Out of the original 279 639 306 reads for the file SRR6040095_scaffold_06.1.fast
 
 ● How can this affect your future analyses and results?
 
-The trimming of low quality reads can imrove the error rate in reads but also it can decrease read length an dread number which can negatively affect assembly contiguity and completeness.
+The trimming of low quality reads can improve the error rate in reads which can aid asssembly later in the process of finding overlaps between reads.
 
 ● How is the quality of your data after trimming?
 
-Then quality of the reads towards the end of sequences was strongly improved by trimming. The low quality at the end of ILLUMINA reads occurs due to phasing which is when a nucleotice blocker is not correcltly removed which prevent the binding of the following nucleotide and leads to the reading of the a nucleotide twice.
+The quality of the reads towards the end of sequences was strongly improved by trimming. The low quality at the end of ILLUMINA reads occurs due to phasing which is when a nucleotice blocker is not correcltly removed which prevent the binding of the following nucleotide and leads to the reading of the initial nucleotide twice.
 
 Before
 
@@ -29,16 +29,17 @@ LEADING: if a base at the beginning of a read is below a threshold it is removed
 
 TRAILING: if a base at the end of a read is below a threshold it is removed and the quality of the next is investigated as long the threshold is not reached
 
-SLIDINGWINDOW: is the option which will remove the part of the sequence which falls after the beginning of the first sliding window within which the nucleotides do not reach a certain average quality
+SLIDINGWINDOW: is the option which will cut a sequence once the average base quality within a sliding window falls below a threshold
 
 **FastQC questions:**
 
-What is the structure of a FASTQ file?
+● What is the structure of a FASTQ file?
 
-● How is the quality of the data stored in the FASTQ files? How are paired reads
-identified?
+FASTQ file contains reads, so that for every line of read, there are founr lines in the FASTQ file where the first line starts with an @ and specifies the read identifier, the second line contains the raw sequence, third is a + symbol and the fourth contains the base quality stored, usually stored in ASCII symbols.
 
-FASTQ files are structured in sets of 4 lines representing the different reads. In every set, the first line identifies the name of the read, the second is the sequence, the third is a seperator (usually a +) and the fourth is the quality score in ASCII characters. Paired reads are identified by either a /1 or /2 following the identifier.
+● How is the quality of the data stored in the FASTQ files? How are paired reads identified?
+
+FASTQ files store red quality in every fourth line in ASCII characters. Paired reads are identified by either a /1 or /2 after the identifier.
 
 ● How is the quality of your data?
 
