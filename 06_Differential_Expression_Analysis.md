@@ -8,17 +8,15 @@ Distribution of counts per gene between the 6 replicates is very variable, some 
 
 ![image](https://user-images.githubusercontent.com/43320908/119269304-44c4da80-bbf7-11eb-9127-b5499649a357.png)
 
-It appears that a lot of the genes are either expressed in very low counts or in high counts, but not in the intermediate range. This may be because genes a usually on or off. The high counts may indicating a gene which is being actively translated. The very lowly expressing genes (with expression of less than 10 counts for example) may be noise in the data. Genes with an average count of 10 have been filtered from the data but this would not remove genes where only some of the samples have very low read count. 
+It appears that a lot of the genes are either expressed in very low counts or in high counts, but not in the intermediate range. This may be because genes a usually on or off. The high counts may indicating a gene which is being actively translated. The very lowly expressing genes (with expression of less than 10 counts for example) may be noise in the data. Genes with total read count of 10 have been filtered from the data but this would not remove genes where only some of the samples have very low read count. 
 
 Below is a table showing the fraction of the genes for which the different replicates had counts higher than 0:
 
-![image](https://user-images.githubusercontent.com/43320908/119270552-83f62a00-bbfd-11eb-8e19-188619af5cbb.png)
+![image](https://user-images.githubusercontent.com/43320908/119382326-2bd52b80-bcc2-11eb-8cb3-4a70de2ef085.png)
 
-Most genes are expressed (count more than 0) in all replicates except for a Monthong replicate which only expresses 708 out of 2495 genes. It seems that in general Monthong had less expression across the genes than Musang king. It is hard to tell from this analysis what counts indicate an expressed gene and there is not a simple answer. The reads should at least be normalized by the lengths of the genes (as longer genes will of course produce more reads) and could also be normalised to the total number of reads from the sample (TPM) to be able to compare relative expression levels.
+Most genes are expressed (count more than 0) in all replicates except for a Monthong replicate which only expresses 708 out of 2495 genes. It seems that in general Monthong had less expression across the genes than Musang king. It is hard to tell from this analysis what counts indicate an expressed gene and there is not a simple answer. The reads should at least be normalized by the lengths of the genes (as longer genes will of course produce more reads) and could also be normalised to the total number of reads from the sample to be able to compare relative expression levels.
 
-
-
-Bioconductor DESeq2 R package was then used to perform the differential expression analysis using the generated expression count tables (**06_Differential_Expression_deseq_run.R**). The data was imported and genes with total expression lower than 10 counts was removed with Musang King cultivar set as a reference for the analysis. A log fold change plot was made to illustrate the relative expression differences between the cultivars
+Bioconductor DESeq2 R package was then used to perform the differential expression analysis using the generated expression count tables (**06_Differential_Expression_deseq_run.R**). The data was imported and genes with total expression lower than 10 counts were removed with Musang King cultivar set as a reference for the analysis. A log fold change plot was made to illustrate the relative expression differences between the cultivars
 
 ![image](https://user-images.githubusercontent.com/43320908/119267056-73d64e80-bbed-11eb-8337-b3db160afa5a.png)
 
@@ -40,7 +38,7 @@ The log fold change plot indicates that genes in arils of Monthong cultivar are 
 
 ![image](https://user-images.githubusercontent.com/43320908/119338264-121af080-bc90-11eb-9da5-22257af33f4d.png)
 
-The samples cluster close together along PC1, which captures 77% of the variance, with an exception of a Monthong replicate which seems te be an outliar in the pattern. This may be the Monthong replicate with the lowest expression levels (0.28 of genes having counts higher than 0), but due to the nature of specific data structures used in the DESeq package it was hard to check which replicate is the outliar. The samples distribute without an overlap acorss PC2, however they do not cluster and are rather spread out along it.
+The samples cluster close together along PC1, which captures 77% of the variance, with an exception of a Monthong replicate which seems te be an outliar in the pattern. This may be the Monthong replicate with the lowest expression levels (only 0.28 of genes having counts higher than 0), but due to the nature of specific data structures used in the DESeq package it was hard to check which replicate is the outliar. The samples distribute without an overlap acorss PC2, however they do not cluster and are rather spread out along it.
 
 - What effect and implications has the p-value selection in the expression results?
 
@@ -56,4 +54,4 @@ DESeq results function automatically normalizes mean of normalized counts as a f
 
 - What would you do to increase the statistical power of your expression analysis?
 
-More biological replicates is the main way one could increase statistical power, technical replicates would not work.
+More biological replicates is the main way one could increase statistical power, technical replicates would not work as well.
