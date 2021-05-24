@@ -1,6 +1,6 @@
-The genome assembly was produced using Canu assembler which is specialized in the long read de novo assemblies. The provided PacBio read file (SRR6037732_scaffold_06.fq.gz) was used as input. The length of the assembly, which need to be specified for the estimation of read coverage by Canu, was the length of scaffold 6 from the original assembly (https://www.ncbi.nlm.nih.gov/Traces/wgs/NSDW01?display=contigs). The script for running the assembly can be found in the Code section as **02_Genome_Assembly_canu_run.sh**.
+The genome assembly was produced using Canu assembler which is specialized in the long read de novo assemblies. The provided PacBio read file (SRR6037732_scaffold_06.fq.gz) was used as input. The estimated length of the assembly, which needs to be specified for the estimation of read coverage by Canu, was the length of scaffold 6 from the original assembly (https://www.ncbi.nlm.nih.gov/Traces/wgs/NSDW01?display=contigs). The script for running the assembly can be found in the Code section as **02_Genome_Assembly_canu_run.sh**.
 
-The assembly process using Canu returned an assembly report detailing chnages made to raw data uring processing and assembly parameters, reads both  after correction and after trimming, reds and contigs not assembled into the final assembly and fasta files of final assembled contigs and unitigs.
+The assembly process using Canu returned an assembly report detailing changes made to raw data during correction and trimming, assembly parameters, reads and contigs not assembled into the final assembly and fasta files of final assembled contigs and unitigs.
 
 **Assembler questions:**
 
@@ -14,7 +14,7 @@ Steps such as overlap between reads, read correction and trimming can be informa
 
 ● How many contigs do you expect? How many do you obtain?
 
-We would expect to optain 65 contigs as this is the number of sequences connected by gaps in scaffold 6 produced by the authors (as we haven't introduced paired data to introduce gapping)
+We would expect to optain 65 contigs as this is the number of sequences connected by gaps in scaffold 6 produced by the authors (as we haven't introduced paired data to bridge gapping).
 
 I've extracted scaffold 6 from the original full genome assembly
 
@@ -24,7 +24,7 @@ then counted number of sequences separated by N's (adapted from http://seqanswer
 
 sed -e 's/>.*/n/' scaffold_6.fasta | tr -d '\n' | tr -s 'N' | tr -d 'ACGTacgt' | wc -c
 
-In my assembly I assembled 942 contigs (number of sequences in assembly fasta file).
+In my assembly I assembled 942 contigs (number of sequences in the assembly fasta file).
 
 ● What is the difference between a ‘contig’ and a ‘unitig’?
 
@@ -32,7 +32,7 @@ Unitigs consist of reads which all have been found to overlap one another withou
 
 ● What is the difference between a ‘contig’ and a ‘scaffold’?
 
-Scaffolds are made by arranging contigs based on the overlap withween the contigs and mate pair reads. Scaffolds contain gaps (due to unsequenced parts of the mate-pair reads, the length of which is known), contigs do not contain gaps.
+Scaffolds are made by arranging contigs based on the overlap between the contigs and paired reads. Scaffolds contain gaps (due to unsequenced parts of the paired reads, the length of which is known), contigs do not contain gaps.
 
 ● What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
 
@@ -40,11 +40,11 @@ K-mers are subsequences from a sequence, they are extracted via a sliding window
 
 ● Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
 
-Different sequencing methods can make different errors in calling the bases being sequenced. Canu uses overlapping sequences to find error patterns and applies this information to individual reads. 
+Different sequencing methods can make different errors in calling the bases being sequenced. Generally speaking, Canu uses overlapping sequences to find error patterns and corrects the conflicting reads with the consensus read. 
 
 ● How different do different assemblers perform for the same data?
 
-I have only tried the Canu assembler as its designed for de novo long-read assemblies. Other assemblers which have not been specifically designed for long reads I would expect to produce assemblies with lower contiguity/correctness as well as not being as computationally efficient for trying to solve assembly graphs.
+I have only tried the Canu assembler as it is designed for de novo long-read assemblies. Other assemblers which have not been specifically designed for long reads I would expect to produce assemblies with lower contiguity/completeness as well as not being as computationally efficient for trying to solve assembly graphs.
 
 ● Can you see any other letter appart from AGTC in your assembly? If so, what are those?
 
