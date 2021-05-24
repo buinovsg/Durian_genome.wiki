@@ -24,6 +24,15 @@ The alternative assemblies skipped the trimming step while still correcting the 
 
 ![image](https://user-images.githubusercontent.com/43320908/119319011-3c61b380-bc7a-11eb-8b4f-31bfa4526610.png)
 
+As would be expecter, a higher overlap error rate resulted in a decrese of number of contigs and a longer largest contig. The N50 measure was also longer as expected, as a larger error allowance allowed Canu to join more of the reads together to form less contigs. NG50 value was also higher for the higher allowed error rate, inticating that the larger contigs when aligned to the reference genome, covered the reference genome better than the other assembly. However, with respect to this comparison the misassemblies may be the most informative and indicative as the higher error rate would allow for a higher error in the positioning of the reads in the assembly. Overall, the higher overlap error rate resulted in a higer number of misassemblies, which are defined in QUAST sources as:
+
+misassemblies is the number of positions in the contigs (breakpoints) that satisfy one of the following criteria:
+the left flanking sequence aligns over 1 kbp away from the right flanking sequence on the reference;
+flanking sequences overlap on more than 1 kbp;
+flanking sequences align to different strands or different chromosomes;
+
+
+
 
 
 
