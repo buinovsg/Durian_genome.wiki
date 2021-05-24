@@ -36,9 +36,4 @@ flanking sequences align to different strands or different chromosomes (transloc
 
 The number of misassemblies in the assembly with higher overlap error was slightly higher, although the number of contigs in which the misassbemlies occured was the same for both assemblies, indicating that that the locations are more related to the structure of the raw data than to the change in allowed error in overlaps. One of the bigger differences is the higher number of local misassemblies (relocations by <1 kpb) in the assembly with higher allowed overlap error rate. This could be a direct result of the higher allowed error in the positioning of reads in a contig based on overlap similarity.
 
-The assembly had a 
-
-
-
-
-
+For complete comparison between the assemblies their completeness and correctness, not just contiguity should be assessed, however this is outside of the scope of this analysis.
