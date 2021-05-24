@@ -15,3 +15,13 @@ BUSCO summary table for the draft assembly fo scaffold 6
 BUSCO summary table for the original assembly fo scaffold 6
 
 Overall, BUSCO has predicted 7 more genes in the draft assembly than in the original, however all complete BUSCOs identified in the original were single copies whereas fewer single copy BUSCOs were identified in the draft and 18 genes were classed as duplications. Both assempblies contained same amount of fragmented genes (this is likely due to some coverage or error bias in the original data, as both assemblies are covered by the same raw reads). The fact that more genes could be indentified as BUSCOs in the draft assembly may be an indicator of higher completeness, however it is also expected not to have a high number of duplicates as BUSCOs are evolving under single copy control, thus these may likely be erroneous assemblies. This may have been caused by overpolishing using Pilon over four runs (https://doi.org/10.3389/fpls.2020.00624).
+
+**QUAST**
+
+The draft long read genome assembly was additionally performed using different parameter. The alternative assemblies skipped the trimming step of Canu and assebmbled two alternative assemblies made using alternative stringencies on which overlaps to use woth stringencoes set to 0.039 and 0.075. This specifies the error allowed between the overlaps of two reads, expressed as a fraction. The stingencies may be adjusted based on how much coverage you have. For low coverage (<30X), the stringency may be increased by a 1% or so, for high coverage (>60X) it may be decreased by 1% or so. The coverage of corrected reads was 37.33X, thus only small adjustments were made to compare effects on assembly. The two asemblies were then eveluated using QUAST with reference to the scaffold 6 assembly and annotation completed in the original article (**07_Extra_Analyses_canu_no_trim_run.sh**). TheQuast evaluation for the two assemblied can be seen below:
+
+![image](https://user-images.githubusercontent.com/43320908/119319011-3c61b380-bc7a-11eb-8b4f-31bfa4526610.png)
+
+
+
+
