@@ -16,6 +16,8 @@ Below is a table showing the fraction of the genes for which the different repli
 
 Most genes are expressed (count more than 0) in all replicates except for a Monthong replicate which only expresses 708 out of 2495 genes. It seems that in general Monthong had less expression across the genes than Musang king. It is hard to tell from this analysis what counts indicate an expressed gene and there is not a simple answer. The reads should at least be normalized by the lengths of the genes (as longer genes will of course produce more reads) and could also be normalised to the total number of reads from the sample to be able to compare relative expression levels.
 
+
+
 Bioconductor DESeq2 R package was then used to perform the differential expression analysis using the generated expression count tables (**06_Differential_Expression_deseq_run.R**). The data was imported and genes with total expression lower than 10 counts were removed with Musang King cultivar set as a reference for the analysis. A log fold change plot was made to illustrate the relative expression differences between the cultivars
 
 ![image](https://user-images.githubusercontent.com/43320908/119267056-73d64e80-bbed-11eb-8337-b3db160afa5a.png)
@@ -40,11 +42,11 @@ The samples cluster close together along PC1, which captures 77% of the variance
 
 - What effect and implications has the p-value selection in the expression results?
 
-The p-value must be corrected for multiple testing to make sure that the number of observed false positive significant expression differences would have to be 5%. As we are essentially testing thousands of hypotheses at once, it is likely to get a large amount of false positives and this has to be corrected.
+The p-value must be corrected for multiple testing to make sure that the number of observed false positive significant expression differences would be expected to be 5%. As we are essentially testing thousands of hypotheses at once, it is likely to get a large amount of false positives and this has to be corrected.
 
 - What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
 
-q-value is used in multiple hypothesis testing to account for the positive false discovery rate. The more things you are testing the more likely it is for you to get a false positive result, which has to be corrected especially in the case of differential expression analyses in which we are essentially testing thousands of hypotheses at once. q-value should be used in the context of this analysis.
+q-value is an adjusted p-value which is used in multiple hypothesis testing to account for the positive false discovery rate. The more things you are testing the more likely it is for you to get a false positive result, which has to be corrected especially in the case of differential expression analyses in which we are essentially testing thousands of hypotheses at once. q-value should be used in the context of this analysis.
 
 - Do you need a normalization step? What would you normalize against? Does DESeq do it?
 
