@@ -47,4 +47,7 @@ The aim of this project is to become familiar with genome assemmbly procedure by
 
 ●  Extra analyses
 
-**BUSCO** - to check how many of expected orthologs can be has been captured in the assembly
+**BUSCO** - to check how many of expected orthologs can has been captured in the assembly
+
+**Canu** assembly using different parameters
+
