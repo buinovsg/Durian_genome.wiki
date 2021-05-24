@@ -4,7 +4,7 @@ In this step, provided untrimmed RNAseq reads (SRR6040095_scaffold_06.1.fastq.gz
 
 ● How many reads have been discarded after trimming?
 
-Out of the original 279 639 306 reads for the file SRR6040095_scaffold_06.1.fastq, 15 910 485 reads were trimmed (module load tinyutils, cat SRR6040095_scaffold_06.1.fastq | awk '{if(NR%4==2) print length($1)}' | sum)
+Out of the original 279 639 306 reads for the file SRR6040095_scaffold_06.1.fastq, 15 910 485 reads were trimmed.
 
 ● How can this affect your future analyses and results?
 
@@ -22,7 +22,6 @@ After
 
 ![image](https://user-images.githubusercontent.com/43320908/118518223-33338c80-b738-11eb-8675-30ab018471f5.png)
 
-
 ● What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
 LEADING: if a base at the beginning of a read is below a threshold it is removed and the quality of the next is investigated as long the threshold is not reached
@@ -35,11 +34,11 @@ SLIDINGWINDOW: is the option which will cut a sequence once the average base qua
 
 ● What is the structure of a FASTQ file?
 
-FASTQ file contains reads, so that for every line of read, there are founr lines in the FASTQ file where the first line starts with an @ and specifies the read identifier, the second line contains the raw sequence, third is a + symbol and the fourth contains the base quality stored, usually stored in ASCII symbols.
+FASTQ file contains reads, so that for every line of read, there are four lines in the FASTQ file where the first line starts with an @ and specifies the read identifier, the second line contains the raw sequence, third is a + symbol and the fourth contains the base quality usually stored in ASCII symbols.
 
 ● How is the quality of the data stored in the FASTQ files? How are paired reads identified?
 
-FASTQ files store red quality in every fourth line in ASCII characters. Paired reads are identified by either a /1 or /2 after the identifier.
+FASTQ files store read quality on every fourth line in ASCII characters. Paired reads are identified by either a /1 or /2 after the identifier.
 
 ● How is the quality of your data?
 
