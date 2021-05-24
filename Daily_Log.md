@@ -4,7 +4,6 @@ Copying the remote repository to the UPPMAX woring directory.
 
 Writing the project plan.
 
-
 ## 12/04/2021
 
 Writing bash script for running canu; submitting a short job as a test run then submitting a job to run for 2 days JOBID 4409350 (/domus/h1/grbui/DurianProject/analyses/canu_assembly/canu_run.sh)
@@ -47,7 +46,7 @@ perl queryTaxonomyDatabase.pl -species "cotton"
 
 ## 04/05/2021
 
-Starting quast, using unmased genome
+Starting quast, using unmasked genome
 
 Version 5 wouldn't load (check old_runs with quast output) used version 4.5.2 instead, the output seems to be the same small summary table for both
 
@@ -80,9 +79,7 @@ cd /home/grbui/DurianProject/analyses/03_genome_correction/repeat_masking
 
 sed '/^>/ s/_.*//' pilon_round4.fasta.masked > durian.contig.masked.fasta
 
-
 Go back to 01_preprocessing and trim untrimmed RNAseq files /home/grbui/DurianProject/data/raw_data/transcriptome/untrimmed and check quality before and after
-
 
 ## 08/05/2021
 
@@ -90,15 +87,11 @@ Running TRIMMOMATIC on the untrimmed RNAseq data using intructions found here ht
 
 fasqc both original and newly trimmed RNA seq reads to check for improvement
 
-
 Using the provided trimmed and the newly trimmed RNA seq file to create a BAM file for BRAKER; alignment to reference genome done using STAR
-
 
 ## 09/05/2021
 
-
 Successfuly finished running BRAKER
-
 
 creating cds file in /home/grbui/DurianProject/analyses/05_genome_annotation/eggnog_mapper
 
@@ -111,7 +104,6 @@ gffread -g /home/grbui/DurianProject/analyses/03_genome_correction/repeat_maskin
 braker_analysis/braker/braker.gtf
 
 this also created a durian.contig.masked.fasta.fai file in the directory of the genome
-
 
 ## 11/05/2021
 
@@ -139,4 +131,7 @@ Ran BUSCO on the draft assembly.
 
 Ran BUSCO on the published scaffold assembly to compare to draft
 
+## 22/05/2021
+
+Running Canu using different parameters
 
