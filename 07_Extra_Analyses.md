@@ -27,10 +27,14 @@ The alternative assemblies skipped the trimming step while still correcting the 
 As would be expecter, a higher overlap error rate resulted in a decrese of number of contigs and a longer largest contig. The N50 measure was also longer as expected, as a larger error allowance allowed Canu to join more of the reads together to form less contigs. NG50 value was also higher for the higher allowed error rate, inticating that the larger contigs when aligned to the reference genome, covered the reference genome better than the other assembly. However, with respect to this comparison the misassemblies may be the most informative and indicative as the higher error rate would allow for a higher error in the positioning of the reads in the assembly. Overall, the higher overlap error rate resulted in a higer number of misassemblies, which are defined in QUAST sources as:
 
 misassemblies is the number of positions in the contigs (breakpoints) that satisfy one of the following criteria:
-the left flanking sequence aligns over 1 kbp away from the right flanking sequence on the reference;
-flanking sequences overlap on more than 1 kbp;
-flanking sequences align to different strands or different chromosomes;
 
+the left flanking sequence aligns over 1 kbp away from the right flanking sequence on the reference (relocation);
+flanking sequences overlap on more than 1 kbp (transversion);
+flanking sequences align to different strands or different chromosomes (translocation);
+
+The number of misassemblies in the assembly with higher overlap error was slightly higher, although the number of contigs in which the misassbemlies occured was the same for both assemblies, indicating that that the locations are more related to the structure of the raw data than to the change in allowed error in overlaps. One of the bigger differences is the higher number of local misassemblies (relocations by <1 kpb) in the assembly with higher allowed overlap error rate. This could be a direct result of the higher allowed error in the positioning of reads in a contig based on overlap similarity.
+
+The assembly had a 
 
 
 
