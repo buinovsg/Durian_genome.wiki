@@ -4,6 +4,9 @@ The assembly quality (quality assessment was performed on the assembly prior to 
 
 ![image](https://user-images.githubusercontent.com/43320908/119017199-08953e00-b99b-11eb-939a-6d803334b556.png)
 
+![image](https://user-images.githubusercontent.com/43320908/119397355-4ca77c00-bcd6-11eb-98ac-88ddeb3c4d96.png)
+
+
 **Assembly evaluaion questions**
 
 ● What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
